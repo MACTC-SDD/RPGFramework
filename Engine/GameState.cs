@@ -1,4 +1,5 @@
 ﻿
+using System.Security.Cryptography;
 using System.Text.Json.Serialization;
 
 namespace RPGFramework
@@ -32,10 +33,14 @@ namespace RPGFramework
         #region --- Properties ---
 
         #region --- Fields ---
-        private CancellationTokenSource? _saveCts;
-        private Task? _saveTask;
+        private CancellationTokenSource? _autoSaveCts;
+        private Task? _autoSaveTask;
         private CancellationTokenSource? _timeOfDayCts;
         private Task? _timeOfDayTask;
+        private CancellationTokenSource? _itemCleanupCts;
+        private Task? _itemCleanupTask;
+        private CancellationTokenSource? _itemSpawnCts;
+        private Task? _itemSpawnTask;
 
         private readonly int _logSuppressionSeconds = 30;
 
@@ -66,10 +71,6 @@ namespace RPGFramework
         [JsonIgnore] public Catalog<string, Weapon> WeaponCatalog { get; private set; } = [];
         #endregion
 
-
-        // TODO: Move this to configuration settings class
-        public DebugLevel DebugLevel { get; set; } = DebugLevel.Debug;
-
         /// <summary>
         /// The date of the game world. This is used for time of day, etc.
         /// </summary>
@@ -79,6 +80,13 @@ namespace RPGFramework
         public int StartAreaId { get; set; } = 0;
         public int StartRoomId { get; set; } = 0;
 
+        // TODO: Move these to configuration settings class
+        public DebugLevel DebugLevel { get; private set; } = DebugLevel.Debug;
+
+        public int AutoSaveFrequency { get; private set; } = 10000;
+        public int TimeOfDayFrequency { get; private set; } = 15000;
+        public int ItemCleanupFrequency { get; private set; } = 15000;
+        public int ItemSpawnFrequency { get; private set; } = 15000;
 
 
         #endregion --- Properties ---
@@ -102,7 +110,7 @@ namespace RPGFramework
 
         /// <summary>
         /// This would be used by an admin command to load an area on demand. 
-        /// For now useful primarily for reloading externally crearted changes
+        /// For now useful primarily for reloading externally created changes
         /// </summary>
         /// <param name="areaName"></param>
         private Task LoadArea(string areaName)
@@ -242,14 +250,21 @@ namespace RPGFramework
             await LoadAllPlayers();
             await LoadCatalogs();
 
-            // TODO: Consider moving thread methods to their own class
+            // TODO: Consider moving thread methods to their own class (or at least starting from their own method)
 
             // Start threads that run periodically
-            _saveCts = new CancellationTokenSource();
-            _saveTask = RunAutosaveLoopAsync(TimeSpan.FromMilliseconds(10000), _saveCts.Token);
+            _autoSaveCts = new CancellationTokenSource();
+            _autoSaveTask = RunAutosaveLoopAsync(TimeSpan.FromMilliseconds(AutoSaveFrequency), _autoSaveCts.Token);
 
             _timeOfDayCts = new CancellationTokenSource();
-            _timeOfDayTask = RunTimeOfDayLoopAsync(TimeSpan.FromMilliseconds(15000), _timeOfDayCts.Token);
+            _timeOfDayTask = RunTimeOfDayLoopAsync(TimeSpan.FromMilliseconds(TimeOfDayFrequency), _timeOfDayCts.Token);
+
+            _itemCleanupCts = new CancellationTokenSource();
+            _itemCleanupTask = RunItemCleanupLoopAsync(TimeSpan.FromMilliseconds(ItemCleanupFrequency), _itemCleanupCts.Token);
+
+            _itemSpawnCts = new CancellationTokenSource();
+            _itemSpawnTask = RunItemSpawnLoopAsync(TimeSpan.FromMilliseconds(ItemSpawnFrequency), _itemSpawnCts.Token);
+
 
             // Other threads will go here
             // Weather?
@@ -289,8 +304,11 @@ namespace RPGFramework
             IsRunning = false;
 
             // Wait for threads to finish
-            _saveCts?.Cancel();
+            _autoSaveCts?.Cancel();
             _timeOfDayCts?.Cancel();
+            _itemCleanupCts?.Cancel();
+            _itemSpawnCts?.Cancel();
+
 
             // Exit program
             Environment.Exit(0);
@@ -348,6 +366,60 @@ namespace RPGFramework
             }
 
             GameState.Log(DebugLevel.Alert, "Autosave thread stopping.");
+        }
+
+        /// <summary>
+        /// Cleanup items periodically.
+        /// </summary>
+        /// <param name="interval"></param>
+        private async Task RunItemCleanupLoopAsync(TimeSpan interval, CancellationToken ct)
+        {
+            string taskName = "Item cleanup";
+
+            GameState.Log(DebugLevel.Alert, $"{taskName} thread started.");
+            while (!ct.IsCancellationRequested && IsRunning)
+            {
+                try
+                {
+                    GameState.Log(DebugLevel.Debug, $"{taskName} running...");
+                    
+                    // CLEAN UP CODE CALLED HERE
+                }
+                catch (Exception ex)
+                {
+                    GameState.Log(DebugLevel.Error, $"Error during {taskName}: {ex.Message}");
+                }
+
+                await Task.Delay(interval, ct);
+            }
+            GameState.Log(DebugLevel.Alert, $"{taskName} thread stopping.");
+        }
+
+        /// <summary>
+        /// Cleanup items periodically.
+        /// </summary>
+        /// <param name="interval"></param>
+        private async Task RunItemSpawnLoopAsync(TimeSpan interval, CancellationToken ct)
+        {
+            string taskName = "Item spawn";
+
+            GameState.Log(DebugLevel.Alert, $"{taskName} thread started.");
+            while (!ct.IsCancellationRequested && IsRunning)
+            {
+                try
+                {
+                    GameState.Log(DebugLevel.Debug, $"{taskName} running...");
+
+                    // SPAWN CODE CALLED HERE
+                }
+                catch (Exception ex)
+                {
+                    GameState.Log(DebugLevel.Error, $"Error during {taskName}: {ex.Message}");
+                }
+
+                await Task.Delay(interval, ct);
+            }
+            GameState.Log(DebugLevel.Alert, $"{taskName} thread stopping.");
         }
 
         /// <summary>
