@@ -14,17 +14,22 @@
         #region --- Properties ---
         public bool Alive { get; set; } = true;
         public int AreaId { get; set; } = 0;
+        public CharacterClass Class { get; set; } = new();
         public string Description { get; set; } = "";
+        public List<Armor> EquippedArmor { get; set; } = [];
         public int Gold { get; set; } = 0;
         public int Health { get; protected set; } = 0;
+        public List<Item> Inventory { get; set; } = [];
         public int Level { get; protected set; } = 1;
         public int LocationId { get; set; } = 0;
         public int MaxHealth { get; protected set; } = 0;
         public string Name { get; set; } = "";
-        public int XP { get; protected set; } = 0;
-        public CharacterClass Class { get; set; } = new();
-        public List<Armor> EquippedArmor { get; set; } = [];
         public Weapon PrimaryWeapon { get; set; }
+        public Character Target { get; set; }
+        public int XP { get; protected set; } = 0;
+
+
+
         #endregion
 
         #region --- Skill Attributes --- (0-20)
@@ -43,6 +48,14 @@
             Weapon w = new() 
               { Damage = 2, Description = "A fist", Name = "Fist", Value = 0, Weight = 0 };
             PrimaryWeapon = w;
+        }
+
+        /// <summary>
+        /// Things that heppen when a character dies.
+        /// </summary>
+        public void Die()
+        {
+
         }
 
         /// <summary>
@@ -77,6 +90,12 @@
             {
                 Alive = false;
             }
+        }
+
+        // Roll for attack damage
+        public int RollAttack()
+        {
+            return 0;
         }
 
         // Remove some amount from health
