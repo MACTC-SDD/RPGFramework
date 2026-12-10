@@ -2,7 +2,6 @@
 using Spectre.Console;
 using Spectre.Console.Rendering;
 
-using RPGFramework.Enums;
 
 namespace RPGFramework
 {
@@ -133,7 +132,7 @@ namespace RPGFramework
             catch (Exception ex)
             {
                 // Log the exception or handle it as needed
-                GameState.Log(Enums.DebugLevel.Error, $"Error sending message to player {Name}: {ex.Message}");
+                GameState.Log(DebugLevel.Error, $"Error sending message to player {Name}: {ex.Message}");
                 Logout(); // Log the player out if we can't send messages to them, as this likely means their connection is lost
             }
         }
@@ -150,7 +149,7 @@ namespace RPGFramework
             catch (Exception ex)
             {
                 // Log the exception or handle it as needed
-                GameState.Log(Enums.DebugLevel.Error, $"Error sending message to player {Name}: {ex.Message}");
+                GameState.Log(DebugLevel.Error, $"Error sending message to player {Name}: {ex.Message}");
                 Logout(); // Log the player out if we can't send messages to them, as this likely means their connection is lost
             }
         }
@@ -173,7 +172,7 @@ namespace RPGFramework
             catch (Exception ex)
             {
                 // Log the exception or handle it as needed
-                GameState.Log(Enums.DebugLevel.Error, $"Error sending message to player {Name}: {ex.Message}");
+                GameState.Log(DebugLevel.Error, $"Error sending message to player {Name}: {ex.Message}");
                 Logout(); // Log the player out if we can't send messages to them, as this likely means their connection is lost
             }
         }
@@ -194,7 +193,7 @@ namespace RPGFramework
             catch (Exception ex)
             {
                 // Log the exception or handle it as needed
-                GameState.Log(Enums.DebugLevel.Error, $"Error sending message to player {Name}: {ex.Message}");
+                GameState.Log(DebugLevel.Error, $"Error sending message to player {Name}: {ex.Message}");
                 Logout(); // Log the player out if we can't send messages to them, as this likely means their connection is lost
             }
         }

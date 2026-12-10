@@ -1,4 +1,4 @@
-﻿namespace RPGFramework.Geography
+﻿namespace RPGFramework
 {
     internal class Area
     {

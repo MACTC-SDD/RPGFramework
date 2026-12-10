@@ -1,6 +1,4 @@
-﻿using RPGFramework.Enums;
-
-namespace RPGFramework
+﻿namespace RPGFramework
 {
     /// <summary>
     /// Generally helpful methods

@@ -1,6 +1,4 @@
-﻿using RPGFramework.Geography;
-
-namespace RPGFramework
+﻿namespace RPGFramework
 {
     // A centralized placed to put common communication methods
     internal class Comm

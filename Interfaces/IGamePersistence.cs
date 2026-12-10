@@ -1,6 +1,4 @@
-﻿using RPGFramework.Geography;
-
-namespace RPGFramework.Interfaces
+﻿namespace RPGFramework
 {
     /// <summary>
     /// This will let us create different persistence mechanisms (e.g., file-based, database-based, etc.)

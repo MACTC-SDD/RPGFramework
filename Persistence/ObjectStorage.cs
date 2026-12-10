@@ -1,7 +1,6 @@
 ﻿using System.Text.Json;
-using RPGFramework.Enums;
 
-namespace RPGFramework.Persistence
+namespace RPGFramework
 {
     internal class ObjectStorage
     {

@@ -1,5 +1,5 @@
 ﻿
-namespace RPGFramework.Enums
+namespace RPGFramework
 {
     internal enum PlayerRole
     {

@@ -1,7 +1,7 @@
 ﻿
 using Spectre.Console;
 
-namespace RPGFramework.Display
+namespace RPGFramework
 {
     internal class RPGPanel
     {

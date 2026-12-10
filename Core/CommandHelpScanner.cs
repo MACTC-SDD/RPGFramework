@@ -1,5 +1,4 @@
 ﻿using System.Reflection;
-using RPGFramework.Interfaces;
 
 namespace RPGFramework
 {

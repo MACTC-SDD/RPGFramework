@@ -1,7 +1,4 @@
-﻿using RPGFramework.Geography;
-using RPGFramework.Interfaces;
-
-namespace RPGFramework.Persistence
+﻿namespace RPGFramework
 {
     /// <summary>
     /// Provides JSON-based persistence for game data, including areas and players.

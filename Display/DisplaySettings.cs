@@ -1,5 +1,5 @@
 ﻿
-namespace RPGFramework.Display
+namespace RPGFramework
 {
     internal static class DisplaySettings
     {

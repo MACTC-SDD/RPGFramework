@@ -1,9 +1,7 @@
-﻿using RPGFramework.Display;
-using RPGFramework.Enums;
-using Spectre.Console;
+﻿using Spectre.Console;
 using Spectre.Console.Rendering;
 
-namespace RPGFramework.Geography
+namespace RPGFramework
 {
     internal static class MapRenderer
     {

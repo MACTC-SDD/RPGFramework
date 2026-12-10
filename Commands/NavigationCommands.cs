@@ -1,9 +1,5 @@
 ﻿
-using RPGFramework.Enums;
-using RPGFramework.Interfaces;
-using RPGFramework.Geography;
-
-namespace RPGFramework.Commands
+namespace RPGFramework
 {
     internal class NavigationCommands
     {

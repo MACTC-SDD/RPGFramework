@@ -1,10 +1,5 @@
 ﻿
-using RPGFramework.Display;
-using RPGFramework.Enums;
-using RPGFramework.Interfaces;
-using RPGFramework.Workflows;
-
-namespace RPGFramework.Commands
+namespace RPGFramework
 {
     internal class AdminCommands
     {

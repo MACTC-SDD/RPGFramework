@@ -1,7 +1,5 @@
 ﻿
-using RPGFramework.Interfaces;
-
-namespace RPGFramework.Commands
+namespace RPGFramework
 {
     /// <summary>
     /// Provides access to the set of built-in core command implementations.

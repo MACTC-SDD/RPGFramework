@@ -1,9 +1,4 @@
-﻿
-using RPGFramework.Enums;
-using RPGFramework.Geography;
-using RPGFramework.Interfaces;
-
-namespace RPGFramework.Commands
+﻿namespace RPGFramework
 {
     internal class BuilderCommands
     {

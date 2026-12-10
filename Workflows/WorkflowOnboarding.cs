@@ -1,7 +1,4 @@
-﻿using RPGFramework.Enums;
-using RPGFramework.Interfaces;
-
-namespace RPGFramework.Workflows
+﻿namespace RPGFramework
 {
     internal class WorkflowOnboarding : IWorkflow
     {

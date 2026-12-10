@@ -1,8 +1,7 @@
 ﻿
 using System.Text.RegularExpressions;
-using RPGFramework.Interfaces;
 
-namespace RPGFramework.Commands
+namespace RPGFramework
 {
     internal static class CommandManager
     {
@@ -14,8 +13,11 @@ namespace RPGFramework.Commands
             // Add new command sets here as needed
             AdminCommands.GetAllCommands().ForEach(o => Register(o));
             BuilderCommands.GetAllCommands().ForEach(o => Register(o));
+            CombatCommands.GetAllCommands().ForEach(o => Register(o));
+            CommunicationCommands.GetAllCommands().ForEach(o => Register(o));
             CoreCommands.GetAllCommands().ForEach(o => Register(o));
             HelpCommands.GetAllCommands().ForEach(o => Register(o));
+            ItemCommands.GetAllCommands().ForEach(o => Register(o));
             NavigationCommands.GetAllCommands().ForEach(o => Register(o));
             TestCommands.GetAllCommands().ForEach(o => Register(o));
             UXCommands.GetAllCommands().ForEach(o => Register(o));

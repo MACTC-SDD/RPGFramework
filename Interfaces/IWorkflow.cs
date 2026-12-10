@@ -1,4 +1,4 @@
-﻿namespace RPGFramework.Interfaces
+﻿namespace RPGFramework
 {
     internal interface IWorkflow
     {

@@ -1,4 +1,4 @@
-﻿namespace RPGFramework.Enums
+﻿namespace RPGFramework
 {
     public enum ExitType
     {

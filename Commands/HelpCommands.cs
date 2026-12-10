@@ -1,8 +1,6 @@
-﻿using RPGFramework.Interfaces;
-using RPGFramework.Enums;
-using Spectre.Console;
+﻿using Spectre.Console;
 
-namespace RPGFramework.Commands
+namespace RPGFramework
 {
     internal class HelpCommands
     {

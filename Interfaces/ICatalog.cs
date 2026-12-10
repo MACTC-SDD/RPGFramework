@@ -1,6 +1,6 @@
 ﻿
 
-namespace RPGFramework.Interfaces
+namespace RPGFramework
 {
 
     public interface ICatalog

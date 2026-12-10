@@ -1,6 +1,4 @@
-﻿using RPGFramework.Enums;
-
-namespace RPGFramework.Geography
+﻿namespace RPGFramework
 {
     /// <summary>
     /// Primarily respoonsible for handling move commands (n, e, s, w, u, d)

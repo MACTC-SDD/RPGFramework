@@ -1,8 +1,6 @@
-﻿using RPGFramework.Display;
-using RPGFramework.Interfaces;
-using Spectre.Console;
+﻿using Spectre.Console;
 
-namespace RPGFramework.Commands
+namespace RPGFramework
 {
     /// <summary>
     /// Provides utility methods for retrieving user experience (UX) test commands.

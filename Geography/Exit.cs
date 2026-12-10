@@ -1,6 +1,4 @@
-﻿using RPGFramework.Enums;
-
-namespace RPGFramework.Geography
+﻿namespace RPGFramework
 {
     internal class Exit
     {

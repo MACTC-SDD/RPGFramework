@@ -1,8 +1,4 @@
-﻿
-using RPGFramework.Geography;
-using RPGFramework.Interfaces;
-
-namespace RPGFramework
+﻿namespace RPGFramework
 {
     /// <summary>
     /// Represents a base character in the game, providing common properties and functionality for players, non-player

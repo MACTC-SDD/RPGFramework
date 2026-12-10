@@ -1,6 +1,4 @@
-﻿using RPGFramework.Interfaces;
-
-namespace RPGFramework.Commands
+﻿namespace RPGFramework
 {
     internal class TestCommands
     {

@@ -1,7 +1,4 @@
-﻿
-using RPGFramework.Interfaces;
-
-namespace RPGFramework
+﻿namespace RPGFramework
 {
     internal class Item : IDescribable
     {

@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace RPGFramework
+﻿namespace RPGFramework
 {
     /// <summary>
     /// NPCs that are hostile or neutral towards players. Things to fight.
