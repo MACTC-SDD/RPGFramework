@@ -253,17 +253,7 @@ namespace RPGFramework
             // TODO: Consider moving thread methods to their own class (or at least starting from their own method)
 
             // Start threads that run periodically
-            _autoSaveCts = new CancellationTokenSource();
-            _autoSaveTask = RunAutosaveLoopAsync(TimeSpan.FromMilliseconds(AutoSaveFrequency), _autoSaveCts.Token);
-
-            _timeOfDayCts = new CancellationTokenSource();
-            _timeOfDayTask = RunTimeOfDayLoopAsync(TimeSpan.FromMilliseconds(TimeOfDayFrequency), _timeOfDayCts.Token);
-
-            _itemCleanupCts = new CancellationTokenSource();
-            _itemCleanupTask = RunItemCleanupLoopAsync(TimeSpan.FromMilliseconds(ItemCleanupFrequency), _itemCleanupCts.Token);
-
-            _itemSpawnCts = new CancellationTokenSource();
-            _itemSpawnTask = RunItemSpawnLoopAsync(TimeSpan.FromMilliseconds(ItemSpawnFrequency), _itemSpawnCts.Token);
+            await StartThreads();
 
 
             // Other threads will go here
@@ -276,6 +266,8 @@ namespace RPGFramework
             this.TelnetServer = new TelnetServer(5555);
             await this.TelnetServer.StartAsync();
         }
+
+
 
         /// <summary>
         /// Stops the server, saving all player and area data, disconnecting online players, 
@@ -304,10 +296,7 @@ namespace RPGFramework
             IsRunning = false;
 
             // Wait for threads to finish
-            _autoSaveCts?.Cancel();
-            _timeOfDayCts?.Cancel();
-            _itemCleanupCts?.Cancel();
-            _itemSpawnCts?.Cancel();
+            await StopThreads();
 
 
             // Exit program
@@ -340,6 +329,29 @@ namespace RPGFramework
         #endregion
 
         #region --- Thread Methods ---
+        private async Task StartThreads()
+        {
+            _autoSaveCts = new CancellationTokenSource();
+            _autoSaveTask = RunAutosaveLoopAsync(TimeSpan.FromMilliseconds(AutoSaveFrequency), _autoSaveCts.Token);
+
+            _timeOfDayCts = new CancellationTokenSource();
+            _timeOfDayTask = RunTimeOfDayLoopAsync(TimeSpan.FromMilliseconds(TimeOfDayFrequency), _timeOfDayCts.Token);
+
+            _itemCleanupCts = new CancellationTokenSource();
+            _itemCleanupTask = RunItemCleanupLoopAsync(TimeSpan.FromMilliseconds(ItemCleanupFrequency), _itemCleanupCts.Token);
+
+            _itemSpawnCts = new CancellationTokenSource();
+            _itemSpawnTask = RunItemSpawnLoopAsync(TimeSpan.FromMilliseconds(ItemSpawnFrequency), _itemSpawnCts.Token);
+        }
+
+        private async Task StopThreads()
+        {
+            _autoSaveCts?.Cancel();
+            _timeOfDayCts?.Cancel();
+            _itemCleanupCts?.Cancel();
+            _itemSpawnCts?.Cancel();
+        }
+
         /// <summary>
         /// Things that need to be saved periodically
         /// </summary>
