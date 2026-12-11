@@ -14,20 +14,21 @@ namespace RPGFramework
         }
     }
 
+    #region MapCommand Class
     /// <summary>
     /// Represents a command that displays the local map to a player character.
     /// </summary>
     /// <remarks>The <see cref="MapCommand"/> is typically invoked by player characters to view their
     /// immediate surroundings. This command is not applicable to non-player characters.</remarks>
-    internal class MapCommand : ICommand
+    internal class MapCommand : CommandBase
     {
-        public string Name => "map";
+        public override string Name => "map";
 
         public IEnumerable<string> Aliases => [];
-        public string Help => "Usage: map\n" +
+        public override string Help => "Usage: map\n" +
             "Displays the local map of your surroundings.";
 
-        public bool Execute(Character character, List<string> parameters)
+        public override bool Execute(Character character, List<string> parameters)
         {
             if (character is Player p)
             {
@@ -38,13 +39,15 @@ namespace RPGFramework
             return false;
         }
     }
+    #endregion
 
+    #region MoveCommand Class
     /// <summary>
     /// Move a character (player or NPC) in a direction if possible.
     /// </summary>
-    internal class MoveCommand : ICommand
+    internal class MoveCommand : CommandBase
     {
-        public string Name => "move";
+        public override string Name => "move";
         public IEnumerable<string> Aliases =>
         [
             "n", "north",
@@ -54,10 +57,10 @@ namespace RPGFramework
             "u", "up",
             "d", "down"      
         ];
-        public string Help => "Usage: move <direction>\n" +
+        public override string Help => "Usage: move <direction>\n" +
             "Move in the specified direction (north, east, south, west, up, down).\n" +
             "You can also just use the direction or abbreviation (north, n, south, s, etc.)";
-        public bool Execute(Character character, List<string> parameters)
+        public override bool Execute(Character character, List<string> parameters)
         {
             if (parameters == null || parameters.Count == 0)
             {
@@ -92,4 +95,5 @@ namespace RPGFramework
             return false;
         }
     }
+    #endregion
 }

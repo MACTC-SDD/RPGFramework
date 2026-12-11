@@ -12,6 +12,7 @@
         }
     }
 
+    #region ExampleCommand Class
     // To add a command, create a new ICommand class for it like the example below,
     // then add it to the list in GetAllCommands
     //   MAKE SURE you are adding your acommand and editing GetAllCommands in the correct file!
@@ -20,18 +21,18 @@
     /// You can use this as a template for creating new commands.
     /// Feel free to copy/paste and modify class name, Name, Aliases, and Execute as needed.
     /// </summary>
-    internal class ExampleCommand : ICommand
+    internal class ExampleCommand : CommandBase
     {
         // This is the command a player would type to execute this command
-        public string Name => "example";
+        public override string Name => "example";
 
         // These are the aliases that can also be used to execute this command. This can be empty.
         public IEnumerable<string> Aliases => [];
-        public string Help => "Usage: example\n" +
+        public override string Help => "Usage: example\n" +
             "This is an example command that does nothing significant.";
 
         // What will happen when the command is executed
-        public bool Execute(Character character, List<string> parameters)
+        public override bool Execute(Character character, List<string> parameters)
         {
             if (character is not Player player)
                 return false;
@@ -43,21 +44,22 @@
             return true;
         }
     }
+    #endregion
 
-
+    #region TestItemSizeCommand Class
     /// <summary>
     /// Measures the memory usage of creating a large number of <see cref="Item"/> instances.
     /// </summary>
     /// <remarks>This command is intended for diagnostic or testing purposes to estimate the memory footprint
     /// of <see cref="Item"/> objects. When executed, it creates 100,000 <see cref="Item"/> instances, calculates the
     /// total memory used, and outputs the results to the player if the character is a player.</remarks>
-    internal class TestItemSizeCommand : ICommand
+    internal class TestItemSizeCommand : CommandBase
     {
-        public string Name => "testitemsize";
+        public override string Name => "testitemsize";
         public IEnumerable<string> Aliases => [];
-        public string Help => "Usage: testitemsize\n" +
+        public override string Help => "Usage: testitemsize\n" +
             "Creates 100,000 Item instances and reports memory usage statistics.";
-        public bool Execute(Character character, List<string> parameters)
+        public override bool Execute(Character character, List<string> parameters)
         {
             long startMem = GC.GetTotalMemory(true);
             List<Item> items = [];
@@ -89,4 +91,5 @@
             return true;
         }
     }
+    #endregion 
 }

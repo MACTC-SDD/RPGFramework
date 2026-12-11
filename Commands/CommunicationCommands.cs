@@ -15,13 +15,13 @@ namespace RPGFramework
 
     }
 
-    internal class SocialCommand : ICommand
+    internal class SocialCommand : CommandBase
     {
-        public string Name => "soc";
+        public override string Name => "soc";
         public IEnumerable<string> Aliases => [];
-        public string Help => "Usage: <social> [[<target>]]\n" +
+        public override string Help => "Usage: <social> [[<target>]]\n" +
             "Do something silly..";
-        public bool Execute(Character character, List<string> parameters)
+        public override bool Execute(Character character, List<string> parameters)
         {
             if (character is Player player)
             {

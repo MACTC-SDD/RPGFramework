@@ -24,13 +24,13 @@ namespace RPGFramework
     }
 
     #region AFKCommand Class
-    internal class AFKCommand : ICommand
+    internal class AFKCommand : CommandBase
     {
-        public string Name => "afk";
+        public override string Name => "afk";
         public IEnumerable<string> Aliases => [];
-        public string Help => "Usage: afk\n" +
+        public override string Help => "Usage: afk\n" +
             "Toggles your Away From Keyboard (AFK) status.";
-        public bool Execute(Character character, List<string> parameters)
+        public override bool Execute(Character character, List<string> parameters)
         {
             if (character is Player player)
             {
@@ -44,13 +44,13 @@ namespace RPGFramework
     #endregion
 
     #region IpCommand Class
-    internal class IpCommand : ICommand
+    internal class IpCommand : CommandBase
     {
-        public string Name => "ip";
+        public override string Name => "ip";
         public IEnumerable<string> Aliases => [];
-        public string Help => "Usage: ip\n" +
+        public override string Help => "Usage: ip\n" +
             "Displays your current IP address.";
-        public bool Execute(Character character, List<string> parameters)
+        public override bool Execute(Character character, List<string> parameters)
         {
             if (character is Player player)
             {
@@ -63,13 +63,13 @@ namespace RPGFramework
     #endregion
 
     #region LookCommand Class
-    internal class LookCommand : ICommand
+    internal class LookCommand : CommandBase
     {
-        public string Name => "look";
+        public override string Name => "look";
         public IEnumerable<string> Aliases => [ "l" ];
-        public string Help => "Usage: look\n" +
+        public override string Help => "Usage: look\n" +
             "Displays the description of your current location and its exits.";
-        public bool Execute(Character character, List<string> parameters)
+        public override bool Execute(Character character, List<string> parameters)
         {
             if (character is Player player)
             {
@@ -88,14 +88,14 @@ namespace RPGFramework
     #endregion
 
     #region QuitCommand Class
-    internal class QuitCommand : ICommand
+    internal class QuitCommand : CommandBase
     {
-        public string Name => "quit";
+        public override string Name => "quit";
         public IEnumerable<string> Aliases => [ "exit" ];
-        public string Help => "Usage: quit\n" +
+        public override string Help => "Usage: quit\n" +
             "Logs you out of the game.";
 
-        public bool Execute(Character character, List<string> parameters)
+        public override bool Execute(Character character, List<string> parameters)
         {
             if (character is Player player)
             {
@@ -108,13 +108,13 @@ namespace RPGFramework
     #endregion
 
     #region SayCommand Class
-    internal class SayCommand : ICommand
+    internal class SayCommand : CommandBase
     {
-        public string Name => "say";
+        public override string Name => "say";
         public IEnumerable<string> Aliases => ["\"".Normalize(), "'".Normalize()];
-        public string Help => "Usage: say <message>\n" +
+        public override string Help => "Usage: say <message>\n" +
             "Sends a message to all characters in the same room.";
-        public bool Execute(Character character, List<string> parameters)
+        public override bool Execute(Character character, List<string> parameters)
         {
             // If no message and it's a player, tell them to say something
             if (parameters.Count < 2 && character is Player player)
@@ -129,13 +129,13 @@ namespace RPGFramework
     #endregion
 
     #region TimeCommand Class
-    internal class TimeCommand : ICommand
+    internal class TimeCommand : CommandBase
     {
-        public string Name => "time";
+        public override string Name => "time";
         public IEnumerable<string> Aliases => [];
-        public string Help => "Usage: time\n" +
+        public override string Help => "Usage: time\n" +
             "Displays the current in-game time.";
-        public bool Execute(Character character, List<string> parameters)
+        public override bool Execute(Character character, List<string> parameters)
         {
             if (character is Player player)
             {

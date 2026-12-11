@@ -15,19 +15,19 @@ namespace RPGFramework
     }
 
     #region HelpBuilderCommand Class
-    internal class HelpBuilderCommand : ICommand
+    internal class HelpBuilderCommand : CommandBase
     {
-        public string Name => "/help";
+        public override string Name => "/help";
 
         public IEnumerable<string> Aliases => [];
-        public string Help => "Create and modify help entries.\n" +
+        public override string Help => "Create and modify help entries.\n" +
             "/help create <topic> <category> 'content'\n" +
             "/help set <topic> content|category 'updated content or category'\n" +
             "/help delete <topic>\n";
 
         private readonly GameState _instance = GameState.Instance;
 
-        public bool Execute(Character character, List<string> parameters)
+        public override bool Execute(Character character, List<string> parameters)
         {
             if (!Utility.TryGetPlayerWithRole(character, PlayerRole.Admin, out Player? player))
                 return false;
@@ -125,24 +125,19 @@ namespace RPGFramework
         }
         #endregion
 
-        private bool ShowHelp(Player player)
-        {
-            player.WriteLine(Help);
-            return false;
-        }
     }
     #endregion
 
-    internal class HelpCommand : ICommand
+    internal class HelpCommand : CommandBase
     {
-        public string Name => "help";
+        public override string Name => "help";
 
         public IEnumerable<string> Aliases => ["h"];
-        public string Help => "Help Entries.\nUsage: help <topic>";
+        public override string Help => "Help Entries.\nUsage: help <topic>";
 
         private readonly GameState _instance = GameState.Instance;
 
-        public bool Execute(Character character, List<string> parameters)
+        public override bool Execute(Character character, List<string> parameters)
         {
             if (character is not Player player)
                 return false;

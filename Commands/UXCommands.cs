@@ -22,21 +22,22 @@ namespace RPGFramework
         }
     }
 
+    #region UXCommand Class
     /// <summary>
     /// This just lists the different commands we've added here in case we forget.
     /// These are mostly going to be test commands.
     /// </summary>
-    internal class UXCommand : ICommand
+    internal class UXCommand : CommandBase
     {
         // This is the command a player would type to execute this command
-        public string Name => "/ux";
+        public override string Name => "/ux";
 
         // These are the aliases that can also be used to execute this command. This can be empty.
         public IEnumerable<string> Aliases => [];
-        public string Help => "Lists available UX test commands.";
+        public override string Help => "Lists available UX test commands.";
 
         // Change code in here to experiment with the RPGPanel UX component
-        public bool Execute(Character character, List<string> parameters)
+        public override bool Execute(Character character, List<string> parameters)
         {
             // Exit if the caller isn't a player
             if (character is not Player player)
@@ -60,22 +61,24 @@ namespace RPGFramework
             return true;
         }
     }
+    #endregion
 
+    #region UXPanelCommand Class
     /// <summary>
     /// A test command for experimenting with the RPGPanel UX component.
     /// </summary>
-    internal class UXPanelCommand : ICommand
+    internal class UXPanelCommand : CommandBase
     {
         // This is the command a player would type to execute this command
-        public string Name => "/uxpanel";
+        public override string Name => "/uxpanel";
 
         // These are the aliases that can also be used to execute this command. This can be empty.
         public IEnumerable<string> Aliases => [];
-        public string Help => "A test command for experimenting with the RPGPanel UX component.\n" +
+        public override string Help => "A test command for experimenting with the RPGPanel UX component.\n" +
             "Usage: /uxpanel 'title' 'the content'";
 
         // Change code in here to experiment with the RPGPanel UX component
-        public bool Execute(Character character, List<string> parameters)
+        public override bool Execute(Character character, List<string> parameters)
         {
             // Exit if the caller isn't a player
             if (character is not Player player)
@@ -99,21 +102,23 @@ namespace RPGFramework
             return true;
         }
     }
+    #endregion
 
+    #region UXColorCommand Class
     /// <summary>
     /// A test commnd for experimenting with different spectre color codes.
     /// </summary>
-    internal class UXColorCommand : ICommand
+    internal class UXColorCommand : CommandBase
     {
         // This is the command a player would type to execute this command
-        public string Name => "/uxcolor";
+        public override string Name => "/uxcolor";
 
         // These are the aliases that can also be used to execute this command. This can be empty.
         public IEnumerable<string> Aliases => [ "/uxcolors" ];
-        public string Help => "A test command for experimenting with different spectre color codes.";
+        public override string Help => "A test command for experimenting with different spectre color codes.";
 
         // Change code in here to experiment with the RPGPanel UX component
-        public bool Execute(Character character, List<string> parameters)
+        public override bool Execute(Character character, List<string> parameters)
         {
             // Exit if the caller isn't a player
             if (character is not Player player)
@@ -132,21 +137,23 @@ namespace RPGFramework
             return true;
         }
     }
+    #endregion
 
+    #region UXDecorationCommand Class
     /// <summary>
     /// A test command for experimenting with different spectre markup codes
     /// </summary>
-    internal class UXDecorationCommand : ICommand
+    internal class UXDecorationCommand : CommandBase
     {
         // This is the command a player would type to execute this command
-        public string Name => "/uxdecoration";
+        public override string Name => "/uxdecoration";
 
         // These are the aliases that can also be used to execute this command. This can be empty.
         public IEnumerable<string> Aliases => [ "/uxdec", "/uxdecorations" ];
-        public string Help => "A test command for experimenting with different spectre text decorations.";
+        public override string Help => "A test command for experimenting with different spectre text decorations.";
 
         // Change code in here to experiment with different text decorations
-        public bool Execute(Character character, List<string> parameters)
+        public override bool Execute(Character character, List<string> parameters)
         {
             // Exit if the caller isn't a player
             if (character is not Player player)
@@ -166,4 +173,5 @@ namespace RPGFramework
             return true;
         }
     }
+    #endregion
 }

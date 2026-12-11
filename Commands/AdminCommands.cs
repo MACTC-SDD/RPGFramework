@@ -15,13 +15,13 @@ namespace RPGFramework
         }
     }
 
-    internal class AnnounceCommand : ICommand
+    internal class AnnounceCommand : CommandBase
     {
-        public string Name => "/announce";
+        public override string Name => "/announce";
         public IEnumerable<string> Aliases => [ "/ann" ];
-        public string Help => "Usage: /announce <message>\n" +
+        public override string Help => "Usage: /announce <message>\n" +
             "Broadcasts an announcement to all players.";
-        public bool Execute(Character character, List<string> parameters)
+        public override bool Execute(Character character, List<string> parameters)
         {
             if (!Utility.TryGetPlayerWithRole(character, PlayerRole.Admin, out Player? player))
                 return false;
@@ -33,13 +33,13 @@ namespace RPGFramework
     }
 
     #region ReloadSeedDataCommand Class
-    internal class ReloadSeedDataCommand : ICommand
+    internal class ReloadSeedDataCommand : CommandBase
     {
-        public string Name => "/reloadseeddata";
+        public override string Name => "/reloadseeddata";
         public IEnumerable<string> Aliases => [];
-        public string Help => "Usage: /reloadseeddata\n" +
+        public override string Help => "Usage: /reloadseeddata\n" +
             "Reloads the default seed data, overwriting current data. DANGER!";
-        public bool Execute(Character character, List<string> parameters)
+        public override bool Execute(Character character, List<string> parameters)
         {
             if (!Utility.TryGetPlayerWithRole(character, PlayerRole.Admin, out Player? player))
                 return false;
@@ -51,13 +51,13 @@ namespace RPGFramework
     }
     #endregion
 
-    internal class ShutdownCommand : ICommand
+    internal class ShutdownCommand : CommandBase
     {
-        public string Name => "shutdown";
+        public override string Name => "shutdown";
         public IEnumerable<string> Aliases => [];
-        public string Help => "Usage: shutdown\n" +
+        public override string Help => "Usage: shutdown\n" +
             "Shuts down the server safely, saving all data.";
-        public bool Execute(Character character, List<string> parameters)
+        public override bool Execute(Character character, List<string> parameters)
         {
             if (!Utility.TryGetPlayerWithRole(character, PlayerRole.Admin, out Player? player))
                 return false;

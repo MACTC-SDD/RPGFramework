@@ -15,18 +15,19 @@
     /// <summary>
     /// /room command for building and editing rooms.
     /// </summary>
-    internal class RoomBuilderCommand : ICommand
+    internal class RoomBuilderCommand : CommandBase
     {
-        public string Name => "/room";
+        public override string Name => "/room";
 
         public IEnumerable<string> Aliases => [];
-        public string Help => "Room building and editing commands.\n" +
+        public override string Help => "Room building and editing commands.\n" +
             "/room set <property> '<value>'\n" +
             "/room create '<>'\n" +
             "/room delete\n" +
             "/room list\n";
 
-        public bool Execute(Character character, List<string> parameters)
+        // TODO: Move description/name under "set"
+        public override bool Execute(Character character, List<string> parameters)
         {
             if (character is not Player player)
             {
@@ -35,7 +36,7 @@
 
             if (parameters.Count < 2)
             {
-                WriteUsage(player);
+                ShowHelp(player);
                 return false;
             }
 
@@ -51,19 +52,11 @@
                     RoomCreate(player, parameters);
                     break;
                 default:
-                    WriteUsage(player);
+                    ShowHelp(player);
                     break;
             }
 
             return true;
-        }
-
-        private static void WriteUsage(Player player)
-        {
-            player.WriteLine("Usage: ");
-            player.WriteLine("/room description '<set room desc to this>'");
-            player.WriteLine("/room name '<set room name to this>'");
-            player.WriteLine("/room create '<name>' '<description>' <exit direction> '<exit description>'");
         }
 
         private static void RoomCreate(Player player, List<string> parameters)

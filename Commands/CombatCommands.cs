@@ -20,18 +20,18 @@
     /// You can use this as a template for creating new commands.
     /// Feel free to copy/paste and modify class name, Name, Aliases, and Execute as needed.
     /// </summary>
-    internal class TestCombatCommand : ICommand
+    internal class TestCombatCommand : CommandBase
     {
         // This is the command a player would type to execute this command
-        public string Name => "example";
+        public override string Name => "example";
 
         // These are the aliases that can also be used to execute this command. This can be empty.
         public IEnumerable<string> Aliases => [];
-        public string Help => "Usage: example\n" +
+        public override string Help => "Usage: example\n" +
             "This is an example command that does nothing significant.";
 
         // What will happen when the command is executed
-        public bool Execute(Character character, List<string> parameters)
+        public override bool Execute(Character character, List<string> parameters)
         {
             if (character is not Player player)
                 return false;
