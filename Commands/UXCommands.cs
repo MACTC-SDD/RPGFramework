@@ -33,7 +33,7 @@ namespace RPGFramework
         public override string Name => "/ux";
 
         // These are the aliases that can also be used to execute this command. This can be empty.
-        public IEnumerable<string> Aliases => [];
+        public override IEnumerable<string> Aliases => [];
         public override string Help => "Lists available UX test commands.";
 
         // Change code in here to experiment with the RPGPanel UX component
@@ -73,7 +73,7 @@ namespace RPGFramework
         public override string Name => "/uxpanel";
 
         // These are the aliases that can also be used to execute this command. This can be empty.
-        public IEnumerable<string> Aliases => [];
+        public override IEnumerable<string> Aliases => [];
         public override string Help => "A test command for experimenting with the RPGPanel UX component.\n" +
             "Usage: /uxpanel 'title' 'the content'";
 
@@ -114,7 +114,7 @@ namespace RPGFramework
         public override string Name => "/uxcolor";
 
         // These are the aliases that can also be used to execute this command. This can be empty.
-        public IEnumerable<string> Aliases => [ "/uxcolors" ];
+        public override IEnumerable<string> Aliases => [ "/uxcolors" ];
         public override string Help => "A test command for experimenting with different spectre color codes.";
 
         // Change code in here to experiment with the RPGPanel UX component
@@ -149,7 +149,7 @@ namespace RPGFramework
         public override string Name => "/uxdecoration";
 
         // These are the aliases that can also be used to execute this command. This can be empty.
-        public IEnumerable<string> Aliases => [ "/uxdec", "/uxdecorations" ];
+        public override IEnumerable<string> Aliases => [ "/uxdec", "/uxdecorations" ];
         public override string Help => "A test command for experimenting with different spectre text decorations.";
 
         // Change code in here to experiment with different text decorations

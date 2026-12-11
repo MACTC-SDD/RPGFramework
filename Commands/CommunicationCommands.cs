@@ -15,10 +15,11 @@ namespace RPGFramework
 
     }
 
+    #region SocialCommand Class
     internal class SocialCommand : CommandBase
     {
         public override string Name => "soc";
-        public IEnumerable<string> Aliases => [];
+        public override IEnumerable<string> Aliases => [];
         public override string Help => "Usage: <social> [[<target>]]\n" +
             "Do something silly..";
         public override bool Execute(Character character, List<string> parameters)
@@ -31,4 +32,5 @@ namespace RPGFramework
             return false;
         }
     }
+    #endregion
 }

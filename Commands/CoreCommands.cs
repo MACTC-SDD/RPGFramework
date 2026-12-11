@@ -27,7 +27,7 @@ namespace RPGFramework
     internal class AFKCommand : CommandBase
     {
         public override string Name => "afk";
-        public IEnumerable<string> Aliases => [];
+        public override IEnumerable<string> Aliases => [];
         public override string Help => "Usage: afk\n" +
             "Toggles your Away From Keyboard (AFK) status.";
         public override bool Execute(Character character, List<string> parameters)
@@ -47,7 +47,7 @@ namespace RPGFramework
     internal class IpCommand : CommandBase
     {
         public override string Name => "ip";
-        public IEnumerable<string> Aliases => [];
+        public override IEnumerable<string> Aliases => [];
         public override string Help => "Usage: ip\n" +
             "Displays your current IP address.";
         public override bool Execute(Character character, List<string> parameters)
@@ -66,7 +66,7 @@ namespace RPGFramework
     internal class LookCommand : CommandBase
     {
         public override string Name => "look";
-        public IEnumerable<string> Aliases => [ "l" ];
+        public override IEnumerable<string> Aliases => [ "l" ];
         public override string Help => "Usage: look\n" +
             "Displays the description of your current location and its exits.";
         public override bool Execute(Character character, List<string> parameters)
@@ -91,7 +91,7 @@ namespace RPGFramework
     internal class QuitCommand : CommandBase
     {
         public override string Name => "quit";
-        public IEnumerable<string> Aliases => [ "exit" ];
+        public override IEnumerable<string> Aliases => [ "exit" ];
         public override string Help => "Usage: quit\n" +
             "Logs you out of the game.";
 
@@ -111,7 +111,7 @@ namespace RPGFramework
     internal class SayCommand : CommandBase
     {
         public override string Name => "say";
-        public IEnumerable<string> Aliases => ["\"".Normalize(), "'".Normalize()];
+        public override IEnumerable<string> Aliases => ["\"".Normalize(), "'".Normalize()];
         public override string Help => "Usage: say <message>\n" +
             "Sends a message to all characters in the same room.";
         public override bool Execute(Character character, List<string> parameters)
@@ -132,7 +132,7 @@ namespace RPGFramework
     internal class TimeCommand : CommandBase
     {
         public override string Name => "time";
-        public IEnumerable<string> Aliases => [];
+        public override IEnumerable<string> Aliases => [];
         public override string Help => "Usage: time\n" +
             "Displays the current in-game time.";
         public override bool Execute(Character character, List<string> parameters)

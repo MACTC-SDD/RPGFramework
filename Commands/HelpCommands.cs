@@ -19,7 +19,7 @@ namespace RPGFramework
     {
         public override string Name => "/help";
 
-        public IEnumerable<string> Aliases => [];
+        public override IEnumerable<string> Aliases => [];
         public override string Help => "Create and modify help entries.\n" +
             "/help create <topic> <category> 'content'\n" +
             "/help set <topic> content|category 'updated content or category'\n" +
@@ -128,11 +128,12 @@ namespace RPGFramework
     }
     #endregion
 
+    #region HelpCommand Class
     internal class HelpCommand : CommandBase
     {
         public override string Name => "help";
 
-        public IEnumerable<string> Aliases => ["h"];
+        public override IEnumerable<string> Aliases => ["h"];
         public override string Help => "Help Entries.\nUsage: help <topic>";
 
         private readonly GameState _instance = GameState.Instance;
@@ -197,4 +198,5 @@ namespace RPGFramework
             return true;
         }
     }
+    #endregion
 }

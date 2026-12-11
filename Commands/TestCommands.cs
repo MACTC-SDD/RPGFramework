@@ -27,7 +27,7 @@
         public override string Name => "example";
 
         // These are the aliases that can also be used to execute this command. This can be empty.
-        public IEnumerable<string> Aliases => [];
+        public override IEnumerable<string> Aliases => [];
         public override string Help => "Usage: example\n" +
             "This is an example command that does nothing significant.";
 
@@ -56,7 +56,7 @@
     internal class TestItemSizeCommand : CommandBase
     {
         public override string Name => "testitemsize";
-        public IEnumerable<string> Aliases => [];
+        public override IEnumerable<string> Aliases => [];
         public override string Help => "Usage: testitemsize\n" +
             "Creates 100,000 Item instances and reports memory usage statistics.";
         public override bool Execute(Character character, List<string> parameters)

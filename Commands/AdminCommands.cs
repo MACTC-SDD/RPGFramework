@@ -15,10 +15,11 @@ namespace RPGFramework
         }
     }
 
+    #region AnnounceCommand Class
     internal class AnnounceCommand : CommandBase
     {
         public override string Name => "/announce";
-        public IEnumerable<string> Aliases => [ "/ann" ];
+        public override IEnumerable<string> Aliases => [ "/ann" ];
         public override string Help => "Usage: /announce <message>\n" +
             "Broadcasts an announcement to all players.";
         public override bool Execute(Character character, List<string> parameters)
@@ -31,12 +32,13 @@ namespace RPGFramework
             return true;
         }
     }
+    #endregion
 
     #region ReloadSeedDataCommand Class
     internal class ReloadSeedDataCommand : CommandBase
     {
         public override string Name => "/reloadseeddata";
-        public IEnumerable<string> Aliases => [];
+        public override IEnumerable<string> Aliases => [];
         public override string Help => "Usage: /reloadseeddata\n" +
             "Reloads the default seed data, overwriting current data. DANGER!";
         public override bool Execute(Character character, List<string> parameters)
@@ -51,10 +53,11 @@ namespace RPGFramework
     }
     #endregion
 
+    #region ShutdownCommand Class
     internal class ShutdownCommand : CommandBase
     {
         public override string Name => "shutdown";
-        public IEnumerable<string> Aliases => [];
+        public override IEnumerable<string> Aliases => [];
         public override string Help => "Usage: shutdown\n" +
             "Shuts down the server safely, saving all data.";
         public override bool Execute(Character character, List<string> parameters)
@@ -69,4 +72,5 @@ namespace RPGFramework
             return true;
         }
     }
+    #endregion
 }

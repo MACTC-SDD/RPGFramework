@@ -24,7 +24,7 @@ namespace RPGFramework
     {
         public override string Name => "map";
 
-        public IEnumerable<string> Aliases => [];
+        public override IEnumerable<string> Aliases => [];
         public override string Help => "Usage: map\n" +
             "Displays the local map of your surroundings.";
 
@@ -48,7 +48,7 @@ namespace RPGFramework
     internal class MoveCommand : CommandBase
     {
         public override string Name => "move";
-        public IEnumerable<string> Aliases =>
+        public override IEnumerable<string> Aliases =>
         [
             "n", "north",
             "e", "east",

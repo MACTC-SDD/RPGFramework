@@ -12,6 +12,7 @@
         }
     }
 
+    #region RoomBuilderCommand Class
     /// <summary>
     /// /room command for building and editing rooms.
     /// </summary>
@@ -19,7 +20,7 @@
     {
         public override string Name => "/room";
 
-        public IEnumerable<string> Aliases => [];
+        public override IEnumerable<string> Aliases => [];
         public override string Help => "Room building and editing commands.\n" +
             "/room set <property> '<value>'\n" +
             "/room create '<>'\n" +
@@ -128,4 +129,5 @@
             }
         }
     }
+    #endregion
 }
