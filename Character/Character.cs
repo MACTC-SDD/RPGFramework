@@ -12,12 +12,12 @@
     internal abstract class Character : IDescribable
     {
         #region --- Properties ---
-        public bool Alive { get; set; } = true;
+        public bool Alive { get; protected set; } = true;
         public int AreaId { get; set; } = 0;
         public CharacterClass Class { get; set; } = new();
         public string Description { get; set; } = "";
         public List<Armor> EquippedArmor { get; set; } = [];
-        public int Gold { get; set; } = 0;
+        public int Gold { get; protected set; } = 0;
         public int Health { get; protected set; } = 0;
         public List<Item> Inventory { get; set; } = [];
         public int Level { get; protected set; } = 1;

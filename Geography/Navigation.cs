@@ -26,7 +26,7 @@
                 return;
             }
 
-            Room destinationRoom = GameState.Instance.Areas[character.AreaId].Rooms[exit.DestinationRoomId];
+            Room destinationRoom = GameState.Instance.Areas[exit.DestinationAreaId].Rooms[exit.DestinationRoomId];
 
             currentRoom.LeaveRoom(character, destinationRoom);
             destinationRoom.EnterRoom(character, currentRoom);

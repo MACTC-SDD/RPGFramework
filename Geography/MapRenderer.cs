@@ -120,7 +120,7 @@ namespace RPGFramework
             };
 
             player.Write(panel);
-            player.WriteLine("[bold black on yellow] @ [/]: You   [green]■[/]: Room   (blank): Unknown");
+            player.WriteLine($"[bold black on yellow] {DisplaySettings.YouAreHereMapIcon}[/]: You   [green]{DisplaySettings.RoomMapIcon}[/]: Room   (blank): Unknown");
         }
 
         public sealed class LocalMapCell
