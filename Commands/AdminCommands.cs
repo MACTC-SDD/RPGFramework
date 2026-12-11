@@ -23,6 +23,9 @@ namespace RPGFramework
             "Broadcasts an announcement to all players.";
         public bool Execute(Character character, List<string> parameters)
         {
+            if (!Utility.TryGetPlayerWithRole(character, PlayerRole.Admin, out Player? player))
+                return false;
+
             Comm.Broadcast($"{DisplaySettings.AnnouncementColor}[[Announcement]]: [/][white]" + 
                 $"{string.Join(' ', parameters.Skip(1))}[/]");
             return true;
@@ -38,14 +41,8 @@ namespace RPGFramework
             "Reloads the default seed data, overwriting current data. DANGER!";
         public bool Execute(Character character, List<string> parameters)
         {
-            if (character is not Player player)
+            if (!Utility.TryGetPlayerWithRole(character, PlayerRole.Admin, out Player? player))
                 return false;
-
-            if (Utility.CheckPermission(player, PlayerRole.Admin) == false)
-            {
-                player.WriteLine("You do not have permission to use this command.");
-                return false;
-            }
 
             player.CurrentWorkflow = new WorkflowReloadSeedData();
             player.WriteLine("Watch out, you're about to overwrite your data with the default seed files. If that's what you want, type YES!");
@@ -62,6 +59,9 @@ namespace RPGFramework
             "Shuts down the server safely, saving all data.";
         public bool Execute(Character character, List<string> parameters)
         {
+            if (!Utility.TryGetPlayerWithRole(character, PlayerRole.Admin, out Player? player))
+                return false;
+
             Comm.Broadcast($"{DisplaySettings.AnnouncementColor}[[WARNING]]: [/][white]" +
                 $"Server is shutting down. All data will be saved.[/]");
 

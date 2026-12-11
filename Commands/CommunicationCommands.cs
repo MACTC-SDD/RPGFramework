@@ -7,6 +7,7 @@ namespace RPGFramework
         {
             return
             [
+                new SocialCommand(),
                 // Add other communication commands here as they are implemented
             ];
         }

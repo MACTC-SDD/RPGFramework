@@ -68,12 +68,8 @@
 
         private static void RoomCreate(Player player, List<string> parameters)
         {
-            if (!Utility.CheckPermission(player, PlayerRole.Admin))
-            {
-                player.WriteLine("You do not have permission to do that.");
-                player.WriteLine("Your Role is: " + player.PlayerRole.ToString());
+            if (!Utility.RequireRole(player, PlayerRole.Builder))
                 return;
-            }
 
             // 0: /room
             // 1: create
@@ -109,11 +105,8 @@
 
         private static void RoomSetDescription(Player player, List<string> parameters)
         {
-            if (!Utility.CheckPermission(player, PlayerRole.Admin))
-            {
-                player.WriteLine("You do not have permission to do that.");
+            if (!Utility.RequireRole(player, PlayerRole.Builder))
                 return;
-            }
 
             if (parameters.Count < 3)
             {
@@ -128,6 +121,9 @@
 
         private static void RoomSetName(Player player, List<string> parameters)
         {
+            if (!Utility.RequireRole(player, PlayerRole.Builder))
+                return;
+
             if (parameters.Count < 3)
             {
                 player.WriteLine(player.GetRoom().Name);

@@ -1,4 +1,6 @@
-﻿namespace RPGFramework
+﻿using System.Diagnostics.CodeAnalysis;
+
+namespace RPGFramework
 {
     /// <summary>
     /// Generally helpful methods
@@ -8,6 +10,7 @@
         /// <summary>
         /// Check if player has permission to execute a command.
         /// For now, this means you have to have a role equal to or higher than the required role.
+        /// This does not send a message to the player. If you want that, see RequireRole.
         /// </summary>
         /// <param name="player"></param>
         /// <param name="role"></param>
@@ -30,5 +33,40 @@
             var serialized = System.Text.Json.JsonSerializer.Serialize(obj);
             return System.Text.Json.JsonSerializer.Deserialize<T>(serialized);
         }
+
+        /// <summary>
+        /// This calls check permission but sends and error message to the player if they
+        /// have insufficient privileges.
+        /// </summary>
+        /// <param name="player"></param>
+        /// <param name="role"></param>
+        /// <returns></returns>
+        public static bool RequireRole(Player player, PlayerRole role)
+        {
+            if (CheckPermission(player, role))
+                return true;
+
+            player.WriteLine("You do not have permission to use this command.");
+            return false;
+        }
+
+        /// <summary>
+        /// Returns true if the character is a player with the specific role. 
+        /// If character is a player with insufficient privilege a message is sent.
+        /// The character cast as player is return via out.
+        /// </summary>
+        /// <param name="character"></param>
+        /// <param name="role"></param>
+        /// <param name="player"></param>
+        /// <returns></returns>
+        public static bool TryGetPlayerWithRole(Character character, PlayerRole role,
+            [NotNullWhen(true)] out Player? player)
+        {
+            player = character as Player;
+            return player != null && RequireRole(player, role);
+        }
+
+
+
     }
 }
